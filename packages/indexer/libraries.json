@@ -1,0 +1,275 @@
+[
+  {
+    "path": "2.0E/irix/lib/libultra.a",
+    "library": "libultra",
+    "version": "2.0E",
+    "variant": "libultra.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0E/irix/lib/libultra_d.a",
+    "library": "libultra",
+    "version": "2.0E",
+    "variant": "libultra_d.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0E/irix/lib/libultra_rom.a",
+    "library": "libultra",
+    "version": "2.0E",
+    "variant": "libultra_rom.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0F/irix/lib/libultra.a",
+    "library": "libultra",
+    "version": "2.0F",
+    "variant": "libultra.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0F/irix/lib/libultra_d.a",
+    "library": "libultra",
+    "version": "2.0F",
+    "variant": "libultra_d.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0F/irix/lib/libultra_rom.a",
+    "library": "libultra",
+    "version": "2.0F",
+    "variant": "libultra_rom.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0G/irix/lib/libultra.a",
+    "library": "libultra",
+    "version": "2.0G",
+    "variant": "libultra.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0G/irix/lib/libultra_d.a",
+    "library": "libultra",
+    "version": "2.0G",
+    "variant": "libultra_d.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0G/irix/lib/libultra_rom.a",
+    "library": "libultra",
+    "version": "2.0G",
+    "variant": "libultra_rom.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0H/pc/lib/libgultra.a",
+    "library": "libultra",
+    "version": "2.0H",
+    "variant": "libgultra.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0H/pc/lib/libgultra_d.a",
+    "library": "libultra",
+    "version": "2.0H",
+    "variant": "libgultra_d.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0H/pc/lib/libgultra_rom.a",
+    "library": "libultra",
+    "version": "2.0H",
+    "variant": "libgultra_rom.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0I/irix/lib/libultra.a",
+    "library": "libultra",
+    "version": "2.0I",
+    "variant": "libultra.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0I/irix/lib/libultra_d.a",
+    "library": "libultra",
+    "version": "2.0I",
+    "variant": "libultra_d.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0I/irix/lib/libultra_rom.a",
+    "library": "libultra",
+    "version": "2.0I",
+    "variant": "libultra_rom.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0I/pc/lib/libgultra.a",
+    "library": "libultra",
+    "version": "2.0I",
+    "variant": "libgultra.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0I/pc/lib/libgultra_d.a",
+    "library": "libultra",
+    "version": "2.0I",
+    "variant": "libgultra_d.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0I/pc/lib/libgultra_rom.a",
+    "library": "libultra",
+    "version": "2.0I",
+    "variant": "libgultra_rom.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0J/irix/lib/libultra.a",
+    "library": "libultra",
+    "version": "2.0J",
+    "variant": "libultra.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0J/irix/lib/libultra_d.a",
+    "library": "libultra",
+    "version": "2.0J",
+    "variant": "libultra_d.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0J/irix/lib/libultra_rom.a",
+    "library": "libultra",
+    "version": "2.0J",
+    "variant": "libultra_rom.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0J/pc/lib/libgultra.a",
+    "library": "libultra",
+    "version": "2.0J",
+    "variant": "libgultra.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0J/pc/lib/libgultra_d.a",
+    "library": "libultra",
+    "version": "2.0J",
+    "variant": "libgultra_d.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0J/pc/lib/libgultra_rom.a",
+    "library": "libultra",
+    "version": "2.0J",
+    "variant": "libgultra_rom.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0K/irix/lib/libultra.a",
+    "library": "libultra",
+    "version": "2.0K",
+    "variant": "libultra.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0K/irix/lib/libultra_d.a",
+    "library": "libultra",
+    "version": "2.0K",
+    "variant": "libultra_d.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0K/irix/lib/libultra_rom.a",
+    "library": "libultra",
+    "version": "2.0K",
+    "variant": "libultra_rom.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0K/pc/lib/libgultra.a",
+    "library": "libultra",
+    "version": "2.0K",
+    "variant": "libgultra.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0K/pc/lib/libgultra_d.a",
+    "library": "libultra",
+    "version": "2.0K",
+    "variant": "libgultra_d.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0K/pc/lib/libgultra_rom.a",
+    "library": "libultra",
+    "version": "2.0K",
+    "variant": "libgultra_rom.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0L/irix/lib/libultra.a",
+    "library": "libultra",
+    "version": "2.0L",
+    "variant": "libultra.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0L/irix/lib/libultra_d.a",
+    "library": "libultra",
+    "version": "2.0L",
+    "variant": "libultra_d.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0L/irix/lib/libultra_rom.a",
+    "library": "libultra",
+    "version": "2.0L",
+    "variant": "libultra_rom.a",
+    "os": "irix"
+  },
+  {
+    "path": "2.0L/pc/lib/libgultra.a",
+    "library": "libultra",
+    "version": "2.0L",
+    "variant": "libgultra.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0L/pc/lib/libgultra_d.a",
+    "library": "libultra",
+    "version": "2.0L",
+    "variant": "libgultra_d.a",
+    "os": "win"
+  },
+  {
+    "path": "2.0L/pc/lib/libgultra_rom.a",
+    "library": "libultra",
+    "version": "2.0L",
+    "variant": "libgultra_rom.a",
+    "os": "win"
+  },
+  {
+    "path": "ique_v1.5/linux/lib/libultra.a",
+    "library": "libultra",
+    "version": "ique_v1.5",
+    "variant": "libultra.a",
+    "os": "linux"
+  },
+  {
+    "path": "ique_v1.5/linux/lib/libultra_d.a",
+    "library": "libultra",
+    "version": "ique_v1.5",
+    "variant": "libultra_d.a",
+    "os": "linux"
+  },
+  {
+    "path": "ique_v1.5/linux/lib/libultra_rom.a",
+    "library": "libultra",
+    "version": "ique_v1.5",
+    "variant": "libultra_rom.a",
+    "os": "linux"
+  }
+]

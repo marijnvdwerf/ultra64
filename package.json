@@ -1,0 +1,21 @@
+{
+  "name": "ultra64-monorepo",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marijnvdwerf/ultra64.git"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean",
+    "generate": "turbo run generate"
+  },
+  "devDependencies": {
+    "@tsconfig/node-lts": "^22.0.0",
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.0"
+  }
+}

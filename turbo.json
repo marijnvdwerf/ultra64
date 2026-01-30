@@ -1,0 +1,25 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "generate": {
+      "dependsOn": ["^generate"],
+      "inputs": ["signatures.fbs", "src/**/*.py", "libraries.json", "pyproject.toml"],
+      "outputs": ["generated/**", "signatures.fb", "src/**/generated/**"],
+      "cache": true
+    },
+    "build": {
+      "dependsOn": ["^build", "^generate"],
+      "outputs": ["dist/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "typecheck": {
+      "dependsOn": ["^generate"]
+    },
+    "clean": {
+      "cache": false
+    }
+  }
+}

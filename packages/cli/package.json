@@ -1,0 +1,47 @@
+{
+  "name": "ultra64",
+  "version": "0.0.1",
+  "description": "Detect N64 library signatures in ROM files",
+  "type": "module",
+  "bin": {
+    "ultra64": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build",
+    "clean": "rm -rf dist"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "n64",
+    "nintendo64",
+    "reverse-engineering",
+    "rom",
+    "libultra"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marijnvdwerf/ultra64.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marijnvdwerf/ultra64/issues"
+  },
+  "homepage": "https://github.com/marijnvdwerf/ultra64#readme",
+  "devDependencies": {
+    "@ultra64/indexer": "workspace:*",
+    "@ultra64/schema": "workspace:*",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "flatbuffers": "^25.9.23"
+  }
+}

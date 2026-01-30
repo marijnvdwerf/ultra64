@@ -1,0 +1,12 @@
+{
+  "name": "@ultra64/schema",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./generated/n64-signatures/*.ts"
+  },
+  "scripts": {
+    "generate": "flatc --ts -o generated signatures.fbs && flatc --python -o generated signatures.fbs"
+  }
+}

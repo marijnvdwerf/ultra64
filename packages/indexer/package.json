@@ -1,0 +1,16 @@
+{
+  "name": "@ultra64/indexer",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./signatures.fb": "./signatures.fb"
+  },
+  "scripts": {
+    "generate": "uv run n64sym-indexer --mapping libraries.json --base-path \"$LIBULTRA_PATH\" --output signatures.fb"
+  },
+  "dependencies": {
+    "@ultra64/schema": "workspace:*"
+  }
+}

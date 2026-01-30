@@ -1,0 +1,29 @@
+[project]
+name = "n64sym-indexer"
+version = "0.1.0"
+description = "Index N64 library files and create signature database"
+authors = [
+    { name = "Marijn van der Werf", email = "marijn.vanderwerf@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "arpy>=2.3.0",
+    "flatbuffers>=25.12.19",
+    "pyelftools>=0.32",
+    "ultra64-schema",
+]
+
+[project.scripts]
+n64sym-indexer = "n64sym_indexer.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+ultra64-schema = { path = "../schema", editable = true }
+
+[dependency-groups]
+dev = [
+    "vulture>=2.14",
+]

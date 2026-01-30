@@ -1,0 +1,71 @@
+// N64 Library Signature Database Schema
+// Defines binary format for storing MIPS object file signatures
+
+namespace N64Signatures;
+
+// MIPS relocation types we care about
+enum RelocationType : byte {
+    R_MIPS_26 = 0,      // JAL/J instructions (opcode + 26-bit target)
+    R_MIPS_HI16 = 1,    // LUI instructions (load upper immediate)
+    R_MIPS_LO16 = 2,    // ADDIU/ORI instructions (lower immediate)
+    R_MIPS_GPREL16 = 3  // GP-relative addressing
+}
+
+// Symbol types
+enum SymbolType : byte {
+    FUNC = 0,
+    OBJECT = 1,
+    SECTION = 2,
+    FILE = 3,
+    NOTYPE = 4
+}
+
+// Relocation entry - describes how to mask instruction bytes
+table Relocation {
+    offset: uint;              // Offset within .text section
+    type: RelocationType;      // Type of relocation
+    symbol: string;            // Symbol name being referenced
+    addend: int;               // Addend value
+}
+
+// Symbol entry - function or data symbol
+table Symbol {
+    name: string;              // Symbol name (e.g., "osInvalICache")
+    address: uint;             // Address within .text section
+    size: uint;                // Size in bytes
+    type: SymbolType;          // Symbol type
+}
+
+// Library tag - records one appearance of this signature
+table LibraryTag {
+    library: string;           // e.g., "libultra"
+    version: string;           // e.g., "2.0H"
+    variant: string;           // e.g., "libultra.a", "libgultra_d.a"
+    os: string;                // e.g., "irix", "win", "linux"
+    object_name: string;       // e.g., "drvrnew.o"
+    position_in_lib: uint;     // Position in archive (for order preservation)
+}
+
+// Pre-computed opcode mask for fast rough search
+table OpcodeMask {
+    mask: [ubyte];             // Opcode-only mask (0xFC000000 per instruction)
+}
+
+// Object file signature - all data needed to identify a code fragment
+table ObjectSignature {
+    hash: string;              // SHA256 hash (for deduplication)
+    text_bytes: [ubyte];       // Raw .text section bytes
+    opcode_mask_index: uint;   // Index into SignatureDatabase.opcode_masks
+    relocations: [Relocation]; // Relocation entries
+    symbols: [Symbol];         // Symbol table
+    tags: [LibraryTag];        // All appearances of this signature
+}
+
+// Root table - the complete signature database
+table SignatureDatabase {
+    signatures: [ObjectSignature]; // All unique signatures
+    opcode_masks: [OpcodeMask];    // Deduplicated opcode masks
+    sdk_versions: [string];        // All SDK versions in database
+}
+
+root_type SignatureDatabase;
