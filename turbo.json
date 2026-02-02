@@ -5,6 +5,7 @@
       "dependsOn": ["^generate"],
       "inputs": ["signatures.fbs", "src/**/*.py", "libraries.json", "pyproject.toml"],
       "outputs": ["generated/**", "signatures.fb", "src/**/generated/**"],
+      "env": ["LIBULTRA_PATH"],
       "cache": true
     },
     "build": {

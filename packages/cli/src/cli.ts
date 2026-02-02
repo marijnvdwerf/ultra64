@@ -10,12 +10,62 @@ import { parseN64Header, romOffsetToVirtualAddress } from './n64-header.js';
 import { RelocationType } from '@ultra64/schema/relocation-type';
 import DATABASE from '@ultra64/indexer/signatures.fb';
 
-const { values } = parseArgs({
+function showHelp() {
+  console.log(`
+ultra64 - N64 ROM analysis tool
+
+Usage:
+  ultra64 <command> [options]
+
+Commands:
+  identify <rom>    Identify libultra signatures in a ROM file
+
+Run 'ultra64 <command> --help' for more information on a command.
+`);
+}
+
+function showIdentifyHelp() {
+  console.log(`
+Identify libultra signatures in an N64 ROM.
+
+Usage:
+  ultra64 identify <rom.z64> [options]
+
+Arguments:
+  <rom>              Path to ROM file (.z64, .n64, .v64)
+
+Options:
+  -f, --format <format>  Output format: json, splat (default: splat)
+  --start <offset>       Start offset (hex, default: 0x1000)
+  --end <offset>         End offset (hex, default: 0x101000 = first 1MB of code)
+  --min-size <bytes>     Minimum size for certain matches (default: 32)
+  --align <bytes>        Alignment boundary (hex, default: 0x10)
+  --base <address>       Override base virtual address (hex, e.g. 0x80100400)
+                         Required if CIC chip cannot be auto-detected
+  -v, --verbose          Enable verbose output
+  -h, --help             Show this help
+`);
+}
+
+// Parse top-level command
+const args = process.argv.slice(2);
+const command = args[0];
+
+if (!command || command === '--help' || command === '-h') {
+  showHelp();
+  process.exit(0);
+}
+
+if (command !== 'identify') {
+  console.error(`Error: Unknown command '${command}'\n`);
+  showHelp();
+  process.exit(1);
+}
+
+// Parse identify subcommand
+const { values, positionals } = parseArgs({
+  args: args.slice(1), // Skip the 'identify' command
   options: {
-    rom: {
-      type: 'string',
-      short: 'r',
-    },
     format: {
       type: 'string',
       short: 'f',
@@ -51,39 +101,22 @@ const { values } = parseArgs({
       default: false,
     },
   },
-  allowPositionals: false,
+  allowPositionals: true,
 });
 
 if (values.help) {
-  console.log(`
-N64 ROM Signature Detector
-
-Usage:
-  ultra64 --rom <rom.z64> [options]
-
-Options:
-  -r, --rom <path>       Path to ROM file (.z64, .n64, .v64)
-  -f, --format <format>  Output format: json, splat (default: splat)
-  --start <offset>       Start offset (hex, default: 0x1000)
-  --end <offset>         End offset (hex, default: 0x101000 = first 1MB of code)
-  --min-size <bytes>     Minimum size for certain matches (default: 32)
-  --align <bytes>        Alignment boundary (hex, default: 0x10)
-  --base <address>       Override base virtual address (hex, e.g. 0x80100400)
-                         Required if CIC chip cannot be auto-detected
-  -v, --verbose          Enable verbose output
-  -h, --help             Show this help
-`);
+  showIdentifyHelp();
   process.exit(0);
 }
 
-if (!values.rom) {
-  console.error('Error: --rom is required\n');
-  console.error('Run with --help for usage information');
+if (positionals.length === 0) {
+  console.error('Error: ROM file path is required\n');
+  showIdentifyHelp();
   process.exit(1);
 }
 
 const options = {
-  rom: values.rom,
+  rom: positionals[0],
   format: values.format as 'json' | 'splat',
   start: parseInt(values.start!, 16),
   end: parseInt(values.end!, 16),

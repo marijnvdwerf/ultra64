@@ -2,12 +2,14 @@
 
 from pathlib import Path
 from typing import Iterator, Tuple
-import arpy
+
+AR_MAGIC = b'!<arch>\n'
+HEADER_SIZE = 60
 
 
 def extract_objects(archive_path: Path) -> Iterator[Tuple[str, bytes]]:
     """
-    Extract .o files from a .a archive.
+    Extract .o files from a .a archive by parsing the ar format directly.
 
     Args:
         archive_path: Path to .a archive file
@@ -16,20 +18,48 @@ def extract_objects(archive_path: Path) -> Iterator[Tuple[str, bytes]]:
         Tuple of (object_name, bytes)
     """
     with open(archive_path, 'rb') as f:
-        archive = arpy.Archive(fileobj=f)
-        archive.read_all_headers()
+        # Verify magic
+        magic = f.read(8)
+        if magic != AR_MAGIC:
+            raise RuntimeError(f"Not an ar archive: {archive_path}")
 
-        for member_name in archive.archived_files:
-            member = archive.archived_files[member_name]
+        extended_names = b''
 
-            # Clean up object name (remove trailing slashes from BSD ar format)
-            obj_name = member_name.decode('utf-8').rstrip('/')
+        while True:
+            # Read 60-byte header
+            header = f.read(HEADER_SIZE)
+            if len(header) < HEADER_SIZE:
+                break
 
-            # Skip non-object files
-            if not obj_name.endswith('.o'):
-                continue
+            # Parse header fields
+            name_field = header[0:16].rstrip(b' ')
+            size = int(header[48:58].strip())
 
             # Read member data
-            data = member.read()
+            data = f.read(size)
 
-            yield obj_name, data
+            # Align to 2-byte boundary
+            if size % 2 == 1:
+                f.read(1)
+
+            # Handle extended name table (GNU format)
+            if name_field == b'//':
+                extended_names = data
+                continue
+
+            # Skip symbol table
+            if name_field in (b'/', b'__.SYMDEF', b'__.SYMDEF SORTED'):
+                continue
+
+            # Resolve name
+            if name_field.startswith(b'/'):
+                # GNU extended name: /offset
+                offset = int(name_field[1:])
+                end = extended_names.index(b'/', offset)
+                name = extended_names[offset:end].decode('utf-8')
+            else:
+                # BSD format: name may have trailing /
+                name = name_field.rstrip(b'/').decode('utf-8')
+
+            if name.endswith('.o'):
+                yield name, data

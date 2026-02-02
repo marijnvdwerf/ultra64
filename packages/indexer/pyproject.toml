@@ -7,7 +7,6 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "arpy>=2.3.0",
     "flatbuffers>=25.12.19",
     "pyelftools>=0.32",
     "ultra64-schema",

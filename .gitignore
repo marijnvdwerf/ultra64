@@ -26,6 +26,9 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
+# Environment
+.envrc
+
 # Generated files
 packages/schema/generated/
 
